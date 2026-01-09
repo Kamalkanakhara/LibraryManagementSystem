@@ -50,7 +50,7 @@ object LibraryServices{
     //Function to search a book
     fun searchBook(){
         print("Enter Book Name to search: ")
-        val name= readln().toString()
+        val name= readln()
 //Find and returns the book if the book name matches from the list
         val  book= books.find { it.title== name }
         println(book ?: "Book not found.")
