@@ -1,14 +1,27 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+fun main(){
+    while(true){
+        println("\n===== LIBRARY MANAGEMENT SYSTEM =====")
+        println("1. Add Book")
+        println("2. View All Books")
+        println("3. Search Book")
+        println("4. Issue Book")
+        println("5. Return Book")
+        println("6. Delete Book")
+        println("7. Exit")
+        print("Enter your Choice: ")
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+        when (readln().toInt()){
+            1-> LibraryServices.addBook()
+            2-> LibraryServices.viewBooks()
+            3-> LibraryServices.searchBook()
+            4-> LibraryServices.issueBook()
+            5-> LibraryServices.returnBook()
+            6-> LibraryServices.deleteBook()
+            7-> {
+            println("Thank you for using the Library Management System!")
+            break
+        }
+            else -> println("Invalid choice! Try again.")
+        }
     }
 }
