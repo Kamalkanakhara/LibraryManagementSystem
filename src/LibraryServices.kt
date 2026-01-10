@@ -1,3 +1,4 @@
+
 object LibraryServices{
      val books = mutableListOf<Book>()
      val issuedBooks= mutableListOf<IssuedBook>()
@@ -13,46 +14,24 @@ object LibraryServices{
             return
         }
         print("Enter Book Title: ")
-        val title=readln()
+        val title=readln().toString().uppercase()
+        if(books.any{it.title==title}){
+            println("Book with this name already Exist")
+            return
+        }
         print("Enter Author Name: ")
         val author=readln()
         books.add(Book(id,title,author))
         println("Book added successfully")
     }
 
-    //Function to view Books
-    fun viewBooks() {
-        if (books.isEmpty()) {
-            println("Books Not available")
-            return
-        } else {
-            println("/n-----Books List-----")
-            for(book in books){
-                if(book.isAvailable) {
-                    println(
-                        "ID: ${book.id}" +
-                                "Title: ${book.title}\n"+
-                                "Author: ${book.author}\n" +
-                                "Status: Available\n"
-                    )
-                    }
-                else{
-                    println(
-                        "ID: ${book.id}\n" +
-                                "Title: ${book.title}\n" +
-                                "Author: ${book.author}\n" +
-                                "Status: Issued"
-                    )
-                }
-            }
-        }
-    }
+
     //Function to search a book
     fun searchBook(){
         print("Enter Book Name to search: ")
         val name= readln()
 //Find and returns the book if the book name matches from the list
-        val  book= books.find { it.title== name }
+        val  book= books.find { book->book.title== name }
         println(book ?: "Book not found.")
     }
 
@@ -64,14 +43,51 @@ object LibraryServices{
            val book= books.find { it.id==id}
            if(book!=null && book.isAvailable){
                 print("Enter Student name: ")
-                val studentName= readln()
+                val Name= readln()
 
                book.isAvailable=false
-                issuedBooks.add(IssuedBook(id,studentName))
+                issuedBooks.add(IssuedBook(id,Name))
                 println("Book Issued Successfully")
             }else{
             println("Book not available or not found.")
            }
+    }
+    //Function to view Books
+    fun viewBooks() {
+        if (books.isEmpty()) {
+            println("Books Not available")
+            return
+        } else {
+            println("/n-----Books List-----")
+            for(book in books ){
+                if(book.isAvailable) {
+                    println(
+                        "ID: ${book.id}\n" +
+                                "Title: ${book.title}\n"+
+                                "Author: ${book.author}\n" +
+                                "Status: Available\n"
+                    )
+                }
+                else{
+                     val issuedBook = issuedBooks.find { it.bookId==book.id }
+                    val studentName: String
+                    if (issuedBook!=null){
+                        studentName= issuedBook.studentName
+                    }
+                    else{
+                        studentName="Unknown"
+                    }
+                    println(
+                        "ID: ${book.id}\n" +
+                                "Title: ${book.title}\n" +
+                                "Author: ${book.author}\n" +
+                                "Owner: $studentName\n "+
+                                "Status: Issued\n"
+                    )
+
+                }
+            }
+        }
     }
 
     //Function to return a book

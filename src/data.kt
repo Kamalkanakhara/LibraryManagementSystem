@@ -1,12 +1,12 @@
-data class Book(
+  data class Book(
     val id : Int,
-    var title: String,
-    var author: String,
+    val title: String,
+    val author: String,
     var isAvailable: Boolean=true
 
 )
 
-data class IssuedBook (
+  data class IssuedBook (
         val bookId: Int,
-        val studentName: String
+        var studentName: String
         )

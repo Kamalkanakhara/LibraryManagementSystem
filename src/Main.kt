@@ -10,7 +10,7 @@ fun main(){
         println("7. Exit")
         print("Enter your Choice: ")
 
-        when (readln().toInt()){
+        when (readln().toIntOrNull()){
             1-> LibraryServices.addBook()
             2-> LibraryServices.viewBooks()
             3-> LibraryServices.searchBook()
